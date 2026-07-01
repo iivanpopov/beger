@@ -1,0 +1,29 @@
+{
+  "name": "@beger/backend",
+  "private": true,
+  "files": [
+    "./public/index.ts"
+  ],
+  "exports": {
+    ".": "./public/index.ts"
+  },
+  "scripts": {
+    "dev": "NODE_ENV=development bun --hot src/index.ts",
+    "db:push": "bun drizzle-kit push",
+    "prod": "bun ./dist/src/index.js",
+    "build:dev": "NODE_ENV=development bun build.script.ts",
+    "build:prod": "NODE_ENV=production bun build.script.ts"
+  },
+  "dependencies": {
+    "@hono/valibot-validator": "^0.5.3",
+    "drizzle-orm": "^0.44.6",
+    "hono": "^4.10.1",
+    "valibot": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:",
+    "drizzle-kit": "^0.31.5",
+    "pg": "^8.20.0",
+    "typescript": "catalog:"
+  }
+}

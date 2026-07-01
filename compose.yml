@@ -1,0 +1,89 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      - POSTGRES_USER=$DB_USER
+      - POSTGRES_PASSWORD=$DB_PASSWORD
+      - POSTGRES_DB=beger
+    ports:
+      - '5433:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/18/docker
+    networks:
+      - network
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -d beger -U $DB_USER]
+      interval: 30s
+      timeout: 60s
+      retries: 5
+      start_period: 80s
+
+  redis:
+    image: redis:8-alpine
+    ports:
+      - '6380:6379'
+    networks:
+      - network
+    restart: unless-stopped
+
+  init:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+      target: init
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql://$DB_USER:$DB_PASSWORD@postgres:5432/beger
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - network
+
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+      target: runner
+    deploy:
+      replicas: 1
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql://$DB_USER:$DB_PASSWORD@postgres:5432/beger
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      init:
+        condition: service_completed_successfully
+    networks:
+      - network
+    restart: unless-stopped
+
+  caddy:
+    build:
+      context: .
+      dockerfile: apps/frontend/Dockerfile
+    ports:
+      - '3902:80'
+    env_file:
+      - .env
+    depends_on:
+      backend:
+        condition: service_started
+    networks:
+      - network
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+    driver: local
+
+networks:
+  network:
+    driver: bridge

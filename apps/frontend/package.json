@@ -1,0 +1,35 @@
+{
+  "name": "@beger/frontend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "prod": "vite preview",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@beger/shared": "workspace:*",
+    "@hookform/resolvers": "5.2.2",
+    "@tanstack/react-query": "^5.90.5",
+    "@tanstack/react-router": "^1.133.20",
+    "clsx": "^2.1.1",
+    "ky": "^1.12.0",
+    "lucide-react": "^0.546.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-hook-form": "7.65.0",
+    "react-intl": "^7.1.14",
+    "valibot": "catalog:"
+  },
+  "devDependencies": {
+    "@tanstack/router-plugin": "^1.133.20",
+    "@types/node": "^24.9.1",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^5.0.4",
+    "babel-plugin-react-compiler": "1.0.0",
+    "typescript": "catalog:",
+    "vite": "^8.0.5"
+  }
+}
